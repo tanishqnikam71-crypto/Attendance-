@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tuition Class Management System</title>
+
+<style>
+
+/* General Styling */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header */
+
+header {
+    background-color: #243b55;
+    color: white;
+    text-align: center;
+    padding: 25px 150px;
+    position: relative;
+    overflow: hidden;
+    min-height: 105px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+header h1 {
+    margin: 0;
+}
+
+/* Animated Students */
+
+.student-decoration {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 115px;
+    text-align: center;
+    animation: studentFloat 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.student-decoration.left {
+    left: 18px;
+}
+
+.student-decoration.right {
+    right: 18px;
+    animation-delay: 1.5s;
+}
+
+.student-picture {
+    font-size: 55px;
+    line-height: 1.2;
+    display: block;
+    animation: studentWave 2s ease-in-out infinite;
+}
+
+.student-caption {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    color: #dbeafe;
+    margin-top: 3px;
+}
+
+/* Animations */
+
+@keyframes studentFloat {
+    0%, 100% {
+        margin-top: 0;
+    }
+
+    50% {
+        margin-top: -10px;
+    }
+}
+
+@keyframes studentWave {
+    0%, 100% {
+        transform: rotate(-5deg);
+    }
+
+    50% {
+        transform: rotate(5deg);
+    }
+}
+
+/* Main Container */
+.container {
+    width: 90%;
+    margin: 25px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+h2 {
+       color: #243b55;
+}
+
+input {
+    padding: 10px;
+    margin: 10px 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Summary Boxes */
+
+.summary {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.box {
+    flex: 1;
+    background: #dbeafe;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.present {
+    background-color: #bbf7d0;
+}
+
+.absent {
+    background-color: #fecaca;
+}
+
+.box p {
+    font-size: 25px;
+    font-weight: bold;
+}
+/* Student Table */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+       background-color: #243b55;
+       color: white;
+}
+
+select {
+    padding: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Present and Absent Row Colours */
+
+.present-row {
+    background-color: #bbf7d0;
+}
+
+.absent-row {
+    background-color: #fecaca;
+}
+
+/* Buttons */
+
+button {
+    background-color: #243b55;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 5px;
+    margin: 15px 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #41658a;
+}
+/* Student Lists */
+
+ul {
+       background: #f8fafc;
+       padding: 20px 40px;
+       border-radius: 5px;
+       line-height: 1.8;
+}
+
+.absent-heading {
+    color: #dc2626;
+}
+
+.fees-heading {
+    color: #b45309;
+}
+
+/* Mobile Responsive Design */
+
+@media(max-width: 650px) {
+
+       header {
+           padding: 20px 75px;
+           min-height: 100px;
+       }
+
+       header h1 {
+           font-size: 20px;
+       }
+
+       header p {
+           font-size: 12px;
+       }
+
+       .student-decoration {
+           width: 65px;
+       }
+
+       .student-decoration.left {
+           left: 4px;
+       }
+
+       .student-decoration.right {
+           right: 4px;
+       }
+
+       .student-picture {
+           font-size: 32px;
+       }
+    .student-caption {
+        font-size: 8px;
+    }
+
+    .container {
+        width: 95%;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    .summary {
+        flex-wrap: wrap;
+    }
+
+    .box {
+        min-width: 75px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 6px 3px;
+    }
+
+    select {
+        max-width: 100%;
+        font-size: 11px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .student-decoration,
+    .student-picture {
+        animation: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Website Header -->
+
+<header>
+    <!-- Left Animated Student -->
+
+    <div class="student-decoration left" aria-hidden="true">
+        <span class="student-picture"> 📚</span>
+        <span class="student-caption">Let's Learn!</span>
+    </div>
+
+    <h1>Tuition Class Management System</h1>
+
+    <p>Daily Attendance and Fee Management</p>
+
+    <!-- Right Animated Student -->
+
+    <div class="student-decoration right" aria-hidden="true">
+        <span class="student-picture"> 📖</span>
+        <span class="student-caption">Keep Growing!</span>
+    </div>
+
+</header>
+
+<div class="container">
+
+    <h2>Student Attendance</h2>
+
+    <!-- Date Selection -->
+
+    <label>Select Date:</label>
+
+    <input type="date" id="attendanceDate">
+
+    <br>
+
+    <!-- Search Student -->
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Search student name..."
+        onkeyup="searchStudent()"
+    >
+
+    <!-- Attendance Summary -->
+
+    <div class="summary">
+
+           <div class="box">
+               <h3>Total Students</h3>
+               <p id="total">20</p>
+           </div>
+    <div class="box present">
+        <h3>Present</h3>
+        <p id="presentCount">20</p>
+    </div>
+
+    <div class="box absent">
+        <h3>Absent</h3>
+        <p id="absentCount">0</p>
+    </div>
+
+</div>
+
+<!-- Student Attendance Table -->
+
+<table>
+
+    <thead>
+
+           <tr>
+               <th>Roll No.</th>
+               <th>Student Name</th>
+               <th>Attendance</th>
+               <th>Fees Status</th>
+           </tr>
+
+    </thead>
+
+    <tbody id="studentList"></tbody>
+
+</table>
+
+<!-- Buttons -->
+
+<button onclick="saveAttendance()">
+    Save Attendance
+</button>
+
+<button onclick="loadAttendance()">
+    Load Attendance
+</button>
+
+<!-- Absent Students List -->
+
+<h2 class="absent-heading">
+    Absent Students List
+</h2>
+
+<ul id="absentList">
+    <li>No absent students</li>
+     </ul>
+
+     <!-- Fees Not Paid Students List -->
+
+     <h2 class="fees-heading">
+         Fees Not Paid Students List
+     </h2>
+
+     <ul id="feesList">
+         <li>No pending fees</li>
+     </ul>
+
+</div>
+
+<script>
+
+// 20 Student Names
+
+const students = [
+
+     "Aarav Sharma",
+     "Priya Patil",
+     "Rahul Verma",
+     "Sneha Joshi",
+     "Rohan Gupta",
+     "Ananya Deshmukh",
+     "Aditya Kulkarni",
+     "Pooja Shinde",
+     "Karan Mehta",
+     "Neha Pawar",
+     "Arjun Singh",
+     "Sakshi More",
+     "Omkar Jadhav",
+     "Riya Shah",
+     "Akash Yadav",
+     "Isha Chavan",
+     "Sahil Mishra",
+     "Tanvi Kale",
+     "Vivek Patil",
+     "Meera Joshi"
+
+];
+
+// Set Current Date
+
+document.getElementById("attendanceDate").value =
+    new Date().toLocaleDateString("en-CA");
+
+// Display Students
+function displayStudents() {
+
+    let list = document.getElementById("studentList");
+
+    list.innerHTML = "";
+
+    students.forEach((name, index) => {
+
+          let row = document.createElement("tr");
+
+          row.id = "row" + index;
+
+          row.innerHTML = `
+
+               <td>${index + 1}</td>
+
+               <td>${name}</td>
+
+               <td>
+
+                      <select id="attendance${index}"
+                          onchange="updateSummary()">
+
+                          <option value="Present">Present</option>
+
+                          <option value="Absent">Absent</option>
+
+                      </select>
+
+               </td>
+
+               <td>
+
+                      <select id="fees${index}"
+                          onchange="updateSummary()">
+
+                          <option value="Paid">Paid</option>
+
+                          <option value="Not Paid">Not Paid</option>
+
+                      </select>
+
+               </td>
+
+          `;
+
+          list.appendChild(row);
+
+    });
+    updateSummary();
+
+}
+
+// Update Attendance and Fee Lists
+
+function updateSummary() {
+
+    let present = 0;
+
+    let absent = 0;
+
+    let absentNames = [];
+
+    let unpaidNames = [];
+
+    students.forEach((name, index) => {
+
+        let attendance = document.getElementById(
+            "attendance" + index
+        ).value;
+
+        let fees = document.getElementById(
+            "fees" + index
+        ).value;
+
+        let row = document.getElementById("row" + index);
+
+        // Green for Present and Red for Absent
+
+        row.classList.remove(
+            "present-row",
+            "absent-row"
+        );
+
+        if (attendance === "Present") {
+
+            present++;
+
+            row.classList.add("present-row");
+
+        } else {
+
+            absent++;
+
+            absentNames.push(name);
+
+            row.classList.add("absent-row");
+
+        }
+      // Find Students with Unpaid Fees
+
+      if (fees === "Not Paid") {
+
+            unpaidNames.push(name);
+
+      }
+
+});
+
+// Update Attendance Summary
+
+document.getElementById("total").innerText =
+    students.length;
+
+document.getElementById("presentCount").innerText =
+    present;
+
+document.getElementById("absentCount").innerText =
+    absent;
+
+// Display Absent Students
+
+let absentList = document.getElementById("absentList");
+
+absentList.innerHTML = "";
+
+if (absentNames.length === 0) {
+
+      absentList.innerHTML =
+          "<li>No absent students</li>";
+
+} else {
+
+      absentNames.forEach(name => {
+
+            let li = document.createElement("li");
+
+            li.innerText = name;
+
+            absentList.appendChild(li);
+
+      });
+
+}
+
+// Display Fees Not Paid Students
+
+let feesList = document.getElementById("feesList");
+    feesList.innerHTML = "";
+
+    if (unpaidNames.length === 0) {
+
+          feesList.innerHTML =
+              "<li>No pending fees</li>";
+
+    } else {
+
+          unpaidNames.forEach(name => {
+
+                let li = document.createElement("li");
+
+                li.innerText = name;
+
+                feesList.appendChild(li);
+
+          });
+
+    }
+
+}
+
+// Search Student
+
+function searchStudent() {
+
+    let search = document.getElementById("search")
+        .value.toLowerCase();
+
+    let rows = document.querySelectorAll("#studentList tr");
+
+    rows.forEach(row => {
+
+          let name = row.cells[1].innerText.toLowerCase();
+
+          row.style.display =
+              name.includes(search) ? "" : "none";
+
+    });
+
+}
+
+// Save Attendance and Fees
+
+function saveAttendance() {
+
+    let date = document.getElementById(
+        "attendanceDate"
+    ).value;
+
+    if (!date) {
+
+          alert("Please select a date!");
+
+          return;
+
+    }
+
+    let records = [];
+
+    students.forEach((name, index) => {
+
+          records.push({
+
+                name: name,
+
+                attendance: document.getElementById(
+                    "attendance" + index
+                ).value,
+
+                fees: document.getElementById(
+                    "fees" + index
+                ).value
+
+          });
+
+    });
+
+    localStorage.setItem(
+        "attendance_" + date,
+        JSON.stringify(records)
+    );
+
+    alert("Attendance and Fees Saved Successfully!");
+
+}
+
+// Load Saved Attendance
+
+function loadAttendance() {
+
+    let date = document.getElementById(
+        "attendanceDate"
+    ).value;
+
+    if (!date) {
+
+          alert("Please select a date!");
+          return;
+
+    }
+
+    let savedData = localStorage.getItem(
+        "attendance_" + date
+    );
+
+    if (!savedData) {
+
+          alert("No saved attendance found for this date!");
+
+          return;
+
+    }
+
+    let records = JSON.parse(savedData);
+
+    records.forEach((student, index) => {
+
+          document.getElementById(
+              "attendance" + index
+          ).value = student.attendance;
+
+          document.getElementById(
+              "fees" + index
+          ).value = student.fees;
+
+    });
+
+    // Refresh Summary and Lists
+
+    updateSummary();
+
+    alert("Attendance Loaded Successfully!");
+
+}
+
+// Start Website
+
+displayStudents();
+
+</script>
+
+</body>
+</html>
